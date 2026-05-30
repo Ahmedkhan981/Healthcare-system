@@ -1,0 +1,16 @@
+.root {
+    -fx-background: #030712;
+    -fx-foreground: #F9FAFB;
+    -fx-bg-primary: #030712;
+    -fx-bg-secondary: #111827;
+    -fx-border-color-custom: #1F2937;
+    -fx-text-primary: #F9FAFB;
+    -fx-text-muted: #9CA3AF;
+    -fx-primary-accent: #F9FAFB;
+    -fx-primary-accent-fg: #030712;
+    -fx-hover-bg: #1F2937;
+    -fx-focus-ring: #F9FAFB;
+    
+    /* System Control Overrides */
+    -fx-background-color: -fx-bg-primary;
+}

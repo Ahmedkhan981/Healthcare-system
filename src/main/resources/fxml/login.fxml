@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane fx:id="rootPane" prefHeight="650.0" prefWidth="950.0" stylesheets="@../css/common.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.healthcare.controllers.LoginController">
+   <children>
+      <HBox fx:id="mainHBox" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <children>
+            <!-- Left Branding Pane -->
+            <VBox fx:id="brandingPane" alignment="CENTER_LEFT" prefWidth="420.0" spacing="20.0" style="-fx-background-color: -fx-primary-accent; -fx-padding: 50px;">
+               <children>
+                  <Label style="-fx-text-fill: -fx-primary-accent-fg; -fx-font-size: 32px; -fx-font-weight: 900;" text="METRO HEALTH" VBox.vgrow="ALWAYS" />
+                  <Label style="-fx-text-fill: -fx-primary-accent-fg; -fx-font-size: 14px; -fx-opacity: 0.7;" text="A unified, minimal console for patients, doctors, and system administrators. Adhering to the highest standards of clinical management." wrapText="true" />
+                  <VBox VBox.vgrow="ALWAYS" />
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                     <children>
+                        <Button fx:id="btnThemeToggle" mnemonicParsing="false" onAction="#handleThemeToggle" styleClass="button-secondary" text="Toggle Theme" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+            
+            <!-- Right Form Pane -->
+            <StackPane HBox.hgrow="ALWAYS">
+               <children>
+                  <VBox alignment="CENTER" maxWidth="450.0" spacing="25.0" style="-fx-padding: 40px;">
+                     <children>
+                        <!-- Form Tabs -->
+                        <HBox alignment="CENTER" prefHeight="40.0" spacing="10.0" style="-fx-background-color: -fx-bg-secondary; -fx-background-radius: 8px; -fx-padding: 4px;">
+                           <children>
+                              <Button fx:id="btnTabSignIn" mnemonicParsing="false" onAction="#showSignInTab" prefWidth="180.0" styleClass="sidebar-button-active" text="Sign In" />
+                              <Button fx:id="btnTabSignUp" mnemonicParsing="false" onAction="#showSignUpTab" prefWidth="180.0" styleClass="sidebar-button" text="Create Account" />
+                           </children>
+                        </HBox>
+                        
+                        <!-- StackPane for Form switching -->
+                        <StackPane fx:id="formStack" VBox.vgrow="ALWAYS">
+                           <children>
+                              <!-- Sign In Form -->
+                              <VBox fx:id="paneSignIn" spacing="15.0">
+                                 <children>
+                                    <VBox spacing="5.0">
+                                       <children>
+                                          <Label style="-fx-font-size: 24px; -fx-font-weight: bold;" text="Welcome back" />
+                                          <Label style="-fx-font-size: 13px; -fx-text-fill: -fx-text-muted;" text="Enter your clinical credentials to access your dashboard" />
+                                       </children>
+                                    </VBox>
+                                    <Label fx:id="lblSignInError" style="-fx-text-fill: #EF4444; -fx-font-size: 13px;" visible="false" wrapText="true" />
+                                    <VBox spacing="8.0">
+                                       <children>
+                                          <Label style="-fx-font-weight: bold; -fx-font-size: 13px;" text="Username" />
+                                          <TextField fx:id="txtSignInUsername" promptText="Enter your username" />
+                                       </children>
+                                    </VBox>
+                                    <VBox spacing="8.0">
+                                       <children>
+                                          <Label style="-fx-font-weight: bold; -fx-font-size: 13px;" text="Password" />
+                                          <PasswordField fx:id="txtSignInPassword" promptText="••••••••" />
+                                       </children>
+                                    </VBox>
+                                    <VBox spacing="8.0">
+                                       <children>
+                                          <Label style="-fx-font-weight: bold; -fx-font-size: 13px;" text="Dashboard Role" />
+                                          <ComboBox fx:id="cmbSignInRole" prefWidth="400.0" promptText="Select your role">
+                                             <items>
+                                                <FXCollections fx:factory="observableArrayList">
+                                                   <String fx:value="PATIENT" />
+                                                   <String fx:value="DOCTOR" />
+                                                   <String fx:value="ADMIN" />
+                                                </FXCollections>
+                                             </items>
+                                          </ComboBox>
+                                       </children>
+                                    </VBox>
+                                    <Button fx:id="btnSignInSubmit" mnemonicParsing="false" onAction="#handleSignInSubmit" prefWidth="400.0" text="Sign In to Console">
+                                       <VBox.margin>
+                                          <Insets top="10.0" />
+                                       </VBox.margin>
+                                    </Button>
+                                 </children>
+                                 <padding>
+                                    <Insets top="10.0" />
+                                 </padding>
+                              </VBox>
+                              
+                              <!-- Sign Up Form (Patient only) -->
+                              <VBox fx:id="paneSignUp" spacing="12.0" visible="false">
+                                 <children>
+                                    <VBox spacing="4.0">
+                                       <children>
+                                          <Label style="-fx-font-size: 24px; -fx-font-weight: bold;" text="Create account" />
+                                          <Label style="-fx-font-size: 13px; -fx-text-fill: -fx-text-muted;" text="Register as a Patient to book appointments online" />
+                                       </children>
+                                    </VBox>
+                                    <Label fx:id="lblSignUpError" style="-fx-text-fill: #EF4444; -fx-font-size: 12px;" visible="false" wrapText="true" />
+                                    
+                                    <HBox spacing="10.0">
+                                       <children>
+                                          <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <Label style="-fx-font-weight: bold; -fx-font-size: 12px;" text="Username *" />
+                                                <TextField fx:id="txtSignUpUsername" promptText="username" />
+                                             </children>
+                                          </VBox>
+                                          <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <Label style="-fx-font-weight: bold; -fx-font-size: 12px;" text="Password *" />
+                                                <PasswordField fx:id="txtSignUpPassword" promptText="••••••••" />
+                                             </children>
+                                          </VBox>
+                                       </children>
+                                    </HBox>
+                                    
+                                    <VBox spacing="6.0">
+                                       <children>
+                                          <Label style="-fx-font-weight: bold; -fx-font-size: 12px;" text="Full Name *" />
+                                          <TextField fx:id="txtSignUpName" promptText="John Doe" />
+                                       </children>
+                                    </VBox>
+                                    
+                                    <HBox spacing="10.0">
+                                       <children>
+                                          <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <Label style="-fx-font-weight: bold; -fx-font-size: 12px;" text="Email Address *" />
+                                                <TextField fx:id="txtSignUpEmail" promptText="john@example.com" />
+                                             </children>
+                                          </VBox>
+                                          <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <Label style="-fx-font-weight: bold; -fx-font-size: 12px;" text="Phone Number" />
+                                                <TextField fx:id="txtSignUpPhone" promptText="(555) 123-4567" />
+                                             </children>
+                                          </VBox>
+                                       </children>
+                                    </HBox>
+                                    
+                                    <HBox spacing="10.0">
+                                       <children>
+                                          <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <Label style="-fx-font-weight: bold; -fx-font-size: 12px;" text="Date of Birth" />
+                                                <DatePicker fx:id="dpSignUpDob" prefWidth="210.0" promptText="MM/DD/YYYY" />
+                                             </children>
+                                          </VBox>
+                                          <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <Label style="-fx-font-weight: bold; -fx-font-size: 12px;" text="Gender" />
+                                                <ComboBox fx:id="cmbSignUpGender" prefWidth="210.0" promptText="Select">
+                                                   <items>
+                                                      <FXCollections fx:factory="observableArrayList">
+                                                         <String fx:value="Male" />
+                                                         <String fx:value="Female" />
+                                                         <String fx:value="Other" />
+                                                      </FXCollections>
+                                                   </items>
+                                                </ComboBox>
+                                             </children>
+                                          </VBox>
+                                       </children>
+                                    </HBox>
+                                    
+                                    <Button fx:id="btnSignUpSubmit" mnemonicParsing="false" onAction="#handleSignUpSubmit" prefWidth="400.0" text="Register Account">
+                                       <VBox.margin>
+                                          <Insets top="5.0" />
+                                       </VBox.margin>
+                                    </Button>
+                                 </children>
+                                 <padding>
+                                    <Insets top="10.0" />
+                                 </padding>
+                              </VBox>
+                           </children>
+                        </StackPane>
+                     </children>
+                  </VBox>
+               </children>
+            </StackPane>
+         </children>
+      </HBox>
+   </children>
+</AnchorPane>

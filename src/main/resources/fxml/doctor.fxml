@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane fx:id="rootPane" prefHeight="700.0" prefWidth="1100.0" stylesheets="@../css/common.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.healthcare.controllers.DoctorController">
+   <children>
+      <HBox fx:id="mainHBox" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <children>
+            <!-- Navigation Sidebar -->
+            <VBox fx:id="sidebar" prefWidth="250.0" spacing="10.0" styleClass="sidebar">
+               <children>
+                  <Label fx:id="lblSidebarTitle" styleClass="sidebar-title" text="Doctor Portal" />
+                  <Label fx:id="lblDoctorName" style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Welcome, Dr. Specialist" />
+                  <Label fx:id="lblDoctorSpecialty" style="-fx-font-size: 11px; -fx-text-fill: -fx-text-muted;" text="ROLE: DOCTOR (CARDIOLOGY)" />
+                  <VBox spacing="6.0" VBox.vgrow="ALWAYS">
+                     <children>
+                        <Button fx:id="btnNavSchedule" mnemonicParsing="false" onAction="#showSchedule" prefWidth="210.0" styleClass="sidebar-button-active" text="Schedule &amp; Appointments" />
+                        <Button fx:id="btnNavConsult" mnemonicParsing="false" onAction="#showConsult" prefWidth="210.0" styleClass="sidebar-button" text="Patient Consultation" />
+                     </children>
+                     <VBox.margin>
+                        <Insets top="20.0" />
+                     </VBox.margin>
+                  </VBox>
+                  <HBox spacing="10.0">
+                     <children>
+                        <Button fx:id="btnToggleTheme" mnemonicParsing="false" onAction="#handleThemeToggle" styleClass="button-secondary" text="Theme" />
+                        <Button fx:id="btnSignOut" mnemonicParsing="false" onAction="#handleLogout" styleClass="button-destructive" text="Sign Out" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+            
+            <!-- Main Content Area -->
+            <StackPane fx:id="contentStack" HBox.hgrow="ALWAYS" style="-fx-padding: 30px;">
+               <children>
+                  <!-- Schedule / Appointments View -->
+                  <VBox fx:id="paneSchedule" spacing="20.0">
+                     <children>
+                        <VBox spacing="5.0">
+                           <children>
+                              <Label style="-fx-font-size: 26px; -fx-font-weight: bold;" text="Appointment Schedule" />
+                              <Label style="-fx-text-fill: -fx-text-muted; -fx-font-size: 14px;" text="Manage daily client bookings, reschedule times, or cancel slots." />
+                           </children>
+                        </VBox>
+                        
+                        <Label fx:id="lblScheduleStatus" style="-fx-text-fill: #10B981; -fx-font-weight: bold; -fx-font-size: 13px;" visible="false" />
+                        
+                        <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+                           <children>
+                              <!-- Appointments Table -->
+                              <TableView fx:id="tblAppointments" onMouseClicked="#handleApptTableSelection" HBox.hgrow="ALWAYS">
+                                <columns>
+                                  <TableColumn fx:id="colApptId" prefWidth="70.0" text="Appt ID" />
+                                  <TableColumn fx:id="colApptPatient" prefWidth="180.0" text="Patient Name" />
+                                  <TableColumn fx:id="colApptDate" prefWidth="160.0" text="Scheduled Date" />
+                                  <TableColumn fx:id="colApptStatus" prefWidth="100.0" text="Status" />
+                                  <TableColumn fx:id="colApptReason" prefWidth="250.0" text="Reason" />
+                                </columns>
+                              </TableView>
+                              
+                              <!-- Manage Slot Card (Reschedule/Cancel) -->
+                              <VBox prefWidth="320.0" spacing="15.0" styleClass="card">
+                                 <children>
+                                    <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Modify Selected Booking" />
+                                    <Label fx:id="lblSelectedApptInfo" style="-fx-text-fill: -fx-text-muted; -fx-font-size: 13px;" text="Select an appointment from the table to modify details." wrapText="true" />
+                                    
+                                    <VBox spacing="6.0">
+                                       <children>
+                                          <Label style="-fx-font-weight: bold; -fx-font-size: 12px;" text="New Date" />
+                                          <DatePicker fx:id="dpRescheduleDate" prefWidth="280.0" />
+                                       </children>
+                                    </VBox>
+                                    <VBox spacing="6.0">
+                                       <children>
+                                          <Label style="-fx-font-weight: bold; -fx-font-size: 12px;" text="New Time (HH:MM)" />
+                                          <TextField fx:id="txtRescheduleTime" promptText="e.g. 14:30" />
+                                       </children>
+                                    </VBox>
+                                    
+                                    <Button fx:id="btnRescheduleSubmit" mnemonicParsing="false" onAction="#handleReschedule" prefWidth="280.0" text="Reschedule Appointment" />
+                                    <Button fx:id="btnCancelSubmit" mnemonicParsing="false" onAction="#handleCancel" prefWidth="280.0" styleClass="button-destructive" text="Cancel Appointment" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  
+                  <!-- Patient Consultation View -->
+                  <VBox fx:id="paneConsult" spacing="20.0" visible="false">
+                     <children>
+                        <VBox spacing="5.0">
+                           <children>
+                              <Label style="-fx-font-size: 26px; -fx-font-weight: bold;" text="Patient Consultation &amp; Records" />
+                              <Label style="-fx-text-fill: -fx-text-muted; -fx-font-size: 14px;" text="Evaluate patient medical history and record diagnosis, prescriptions, and billing values." />
+                           </children>
+                        </VBox>
+                        
+                        <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+                           <!-- Past History Panel -->
+                           <VBox prefWidth="420.0" spacing="12.0" styleClass="card">
+                              <children>
+                                 <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Selected Patient Medical History" />
+                                 <Label fx:id="lblConsultPatientName" style="-fx-font-size: 14px; -fx-font-weight: bold;" text="No Patient Selected" />
+                                 <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;" VBox.vgrow="ALWAYS">
+                                    <content>
+                                       <VBox fx:id="vboxPatientHistory" spacing="10.0" style="-fx-background-color: transparent;" />
+                                    </content>
+                                 </ScrollPane>
+                              </children>
+                           </VBox>
+                           
+                           <!-- Consultation Inputs Panel -->
+                           <VBox spacing="15.0" HBox.hgrow="ALWAYS" styleClass="card">
+                              <children>
+                                 <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Record Current Consultation Findings" />
+                                 <Label fx:id="lblConsultStatus" style="-fx-text-fill: #10B981; -fx-font-weight: bold;" visible="false" />
+                                 
+                                 <VBox spacing="6.0">
+                                    <children>
+                                       <Label style="-fx-font-weight: bold; -fx-font-size: 12px;" text="Clinical Diagnosis *" />
+                                       <TextField fx:id="txtConsultDiagnosis" promptText="e.g. Acute hypertension" />
+                                    </children>
+                                 </VBox>
+                                 
+                                 <VBox spacing="6.0">
+                                    <children>
+                                       <Label style="-fx-font-weight: bold; -fx-font-size: 12px;" text="Medicine Prescriptions (Medication, Dosage, Frequency) *" />
+                                       <TextArea fx:id="txtConsultMedicines" prefHeight="100.0" promptText="e.g. Lisinopril - 10mg - Once daily" wrapText="true" />
+                                    </children>
+                                 </VBox>
+                                 
+                                 <VBox spacing="6.0">
+                                    <children>
+                                       <Label style="-fx-font-weight: bold; -fx-font-size: 12px;" text="Clinical Notes" />
+                                       <TextArea fx:id="txtConsultNotes" prefHeight="100.0" promptText="Enter doctor notes" wrapText="true" />
+                                    </children>
+                                 </VBox>
+                                 
+                                 <HBox spacing="15.0">
+                                    <children>
+                                       <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                          <children>
+                                             <Label style="-fx-font-weight: bold; -fx-font-size: 12px;" text="Total Bill Amount ($) *" />
+                                             <TextField fx:id="txtConsultBillAmount" promptText="e.g. 150.00" />
+                                          </children>
+                                       </VBox>
+                                       <VBox alignment="BOTTOM_CENTER" HBox.hgrow="ALWAYS">
+                                          <children>
+                                             <Button fx:id="btnConsultSubmit" mnemonicParsing="false" onAction="#handleConsultSubmit" prefWidth="250.0" text="Submit &amp; Complete Visit" />
+                                          </children>
+                                       </VBox>
+                                    </children>
+                                 </HBox>
+                              </children>
+                           </VBox>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </children>
+            </StackPane>
+         </children>
+      </HBox>
+   </children>
+</AnchorPane>

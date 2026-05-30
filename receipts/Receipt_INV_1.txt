@@ -1,0 +1,23 @@
+====================================================
+            METROPOLITAN HEALTHCARE CENTER          
+                 INVOICE & RECEIPT                  
+====================================================
+Invoice ID   : INV-000001
+Date         : 2026-05-25 13:35
+Patient Name : Bakhtiyar Nehal
+Doctor Name  : Ahmed khan
+----------------------------------------------------
+VISIT DETAILS:
+Diagnosis    : Mild Arrhythmia
+Prescribed   : Metoprolol - 25mg - Daily morning
+----------------------------------------------------
+CHARGES SUMMARY:
+Consultation & Services : $150.00
+Total Amount Due        : $150.00
+Amount Paid             : $150.00
+----------------------------------------------------
+Status                  : PAID
+====================================================
+        Thank you for choosing Metropolitan!        
+             For inquiries: (555) 019-9000          
+====================================================

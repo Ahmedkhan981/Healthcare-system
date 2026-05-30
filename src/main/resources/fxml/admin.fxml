@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane fx:id="rootPane" prefHeight="720.0" prefWidth="1150.0" stylesheets="@../css/common.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.healthcare.controllers.AdminController">
+   <children>
+      <HBox fx:id="mainHBox" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <children>
+            <!-- Navigation Sidebar -->
+            <VBox fx:id="sidebar" prefWidth="250.0" spacing="10.0" styleClass="sidebar">
+               <children>
+                  <Label fx:id="lblSidebarTitle" styleClass="sidebar-title" text="Admin Console" />
+                  <Label fx:id="lblAdminWelcome" style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Welcome, System Admin" />
+                  <Label fx:id="lblSidebarRole" style="-fx-font-size: 11px; -fx-text-fill: -fx-text-muted;" text="ROLE: ADMINISTRATOR" />
+                  <VBox spacing="6.0" VBox.vgrow="ALWAYS">
+                     <children>
+                        <Button fx:id="btnNavAnalytics" mnemonicParsing="false" onAction="#showAnalytics" prefWidth="210.0" styleClass="sidebar-button-active" text="Clinic Analytics" />
+                        <Button fx:id="btnNavDoctors" mnemonicParsing="false" onAction="#showDoctors" prefWidth="210.0" styleClass="sidebar-button" text="Manage Doctors (CRUD)" />
+                        <Button fx:id="btnNavPatients" mnemonicParsing="false" onAction="#showPatients" prefWidth="210.0" styleClass="sidebar-button" text="Manage Patients (CRUD)" />
+                        <Button fx:id="btnNavAppts" mnemonicParsing="false" onAction="#showAppts" prefWidth="210.0" styleClass="sidebar-button" text="Appointment Overrides" />
+                     </children>
+                     <VBox.margin>
+                        <Insets top="20.0" />
+                     </VBox.margin>
+                  </VBox>
+                  <HBox spacing="10.0">
+                     <children>
+                        <Button fx:id="btnToggleTheme" mnemonicParsing="false" onAction="#handleThemeToggle" styleClass="button-secondary" text="Theme" />
+                        <Button fx:id="btnSignOut" mnemonicParsing="false" onAction="#handleLogout" styleClass="button-destructive" text="Sign Out" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+            
+            <!-- Main Content Area -->
+            <StackPane fx:id="contentStack" HBox.hgrow="ALWAYS" style="-fx-padding: 30px;">
+               <children>
+                  <!-- Clinic Analytics View -->
+                  <VBox fx:id="paneAnalytics" spacing="20.0">
+                     <children>
+                        <VBox spacing="5.0">
+                           <children>
+                              <Label style="-fx-font-size: 26px; -fx-font-weight: bold;" text="Clinic Analytics Center" />
+                              <Label style="-fx-text-fill: -fx-text-muted; -fx-font-size: 14px;" text="Monitor hospital revenues, specialist workloads, and overall clinical activities." />
+                           </children>
+                        </VBox>
+                        
+                        <!-- Financial Widget Summary -->
+                        <GridPane fx:id="gridMetrics" hgap="20.0" vgap="20.0">
+                          <columnConstraints>
+                            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                          </columnConstraints>
+                          <rowConstraints>
+                            <RowConstraints minHeight="10.0" prefHeight="100.0" vgrow="SOMETIMES" />
+                          </rowConstraints>
+                           <children>
+                              <VBox styleClass="card">
+                                 <children>
+                                    <Label styleClass="card-title" text="Total Clinic Revenue" />
+                                    <VBox VBox.vgrow="ALWAYS" />
+<Label fx:id="lblStatRevenue" styleClass="card-value" text="\$0.00" />
+                                 </children>
+                              </VBox>
+                              <VBox styleClass="card" GridPane.columnIndex="1">
+                                 <children>
+                                    <Label styleClass="card-title" text="Pending Receivables" />
+                                    <VBox VBox.vgrow="ALWAYS" />
+                                    <Label fx:id="lblStatPending" styleClass="card-value" text="\$0.00" />
+                                 </children>
+                              </VBox>
+                              <VBox styleClass="card" GridPane.columnIndex="2">
+                                 <children>
+                                    <Label styleClass="card-title" text="Total Clinic Consultations" />
+                                    <VBox VBox.vgrow="ALWAYS" />
+                                    <Label fx:id="lblStatAppts" styleClass="card-value" text="0" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </GridPane>
+                        
+                        <!-- Minimalist Charts Panel -->
+                        <HBox fx:id="chartsContainer" spacing="20.0" VBox.vgrow="ALWAYS">
+                           <children>
+                              <VBox prefWidth="480.0" spacing="10.0" styleClass="card" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label style="-fx-font-size: 15px; -fx-font-weight: bold;" text="Specialist Workloads (Consultations Count)" />
+                                    <BarChart fx:id="chartWorkloads" legendVisible="false" VBox.vgrow="ALWAYS">
+                                      <xAxis>
+                                        <CategoryAxis side="BOTTOM" />
+                                      </xAxis>
+                                      <yAxis>
+                                        <NumberAxis side="LEFT" />
+                                      </yAxis>
+                                    </BarChart>
+                                 </children>
+                              </VBox>
+                              <VBox prefWidth="380.0" spacing="10.0" styleClass="card" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label style="-fx-font-size: 15px; -fx-font-weight: bold;" text="Appointment Status Distributions" />
+                                    <PieChart fx:id="chartStatus" VBox.vgrow="ALWAYS" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  
+                  <!-- Manage Doctors View (CRUD) -->
+                  <VBox fx:id="paneDoctors" spacing="20.0" visible="false">
+                     <children>
+                        <VBox spacing="5.0">
+                           <children>
+                              <Label style="-fx-font-size: 26px; -fx-font-weight: bold;" text="Doctor Profile Registry" />
+                              <Label style="-fx-text-fill: -fx-text-muted; -fx-font-size: 14px;" text="Create, read, update, or remove specialist profiles and configure schedule credentials." />
+                           </children>
+                        </VBox>
+                        
+                        <Label fx:id="lblDoctorStatus" style="-fx-text-fill: #10B981; -fx-font-weight: bold;" visible="false" />
+                        
+                        <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+                           <children>
+                              <!-- Table View -->
+                              <TableView fx:id="tblDoctors" onMouseClicked="#handleDocTableSelection" HBox.hgrow="ALWAYS">
+                                <columns>
+                                  <TableColumn fx:id="colDocId" prefWidth="60.0" text="Doc ID" />
+                                  <TableColumn fx:id="colDocName" prefWidth="180.0" text="Full Name" />
+                                  <TableColumn fx:id="colDocSpecialty" prefWidth="150.0" text="Specialty" />
+                                  <TableColumn fx:id="colDocEmail" prefWidth="180.0" text="Email Address" />
+                                  <TableColumn fx:id="colDocPhone" prefWidth="130.0" text="Phone" />
+                                </columns>
+                              </TableView>
+                              
+                              <!-- Inputs Panel -->
+                              <VBox prefWidth="320.0" spacing="10.0" styleClass="card">
+                                 <children>
+                                    <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Manage Doctor Profile" />
+                                    <TextField fx:id="txtDocName" promptText="Full Name *" />
+                                    <TextField fx:id="txtDocSpecialty" promptText="Specialty (e.g. Cardiology) *" />
+                                    <TextField fx:id="txtDocEmail" promptText="Email Address *" />
+                                    <TextField fx:id="txtDocPhone" promptText="Phone Number" />
+                                    <TextField fx:id="txtDocUsername" promptText="Login Username *" />
+                                    <TextField fx:id="txtDocPassword" promptText="Login Password (if creating new) *" />
+                                    
+                                    <HBox spacing="10.0">
+                                       <children>
+                                          <Button mnemonicParsing="false" onAction="#handleDocCreate" prefWidth="90.0" text="Register" />
+                                          <Button mnemonicParsing="false" onAction="#handleDocUpdate" prefWidth="90.0" styleClass="button-secondary" text="Update" />
+                                          <Button mnemonicParsing="false" onAction="#handleDocDelete" prefWidth="90.0" styleClass="button-destructive" text="Delete" />
+                                       </children>
+                                       <VBox.margin>
+                                          <Insets top="10.0" />
+                                       </VBox.margin>
+                                    </HBox>
+                                    <Button mnemonicParsing="false" onAction="#clearDocFields" prefWidth="280.0" styleClass="button-secondary" text="Clear Fields" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  
+                  <!-- Manage Patients View (CRUD) -->
+                  <VBox fx:id="panePatients" spacing="20.0" visible="false">
+                     <children>
+                        <VBox spacing="5.0">
+                           <children>
+                              <Label style="-fx-font-size: 26px; -fx-font-weight: bold;" text="Patient Registry Admin" />
+                              <Label style="-fx-text-fill: -fx-text-muted; -fx-font-size: 14px;" text="Create, read, update, or remove patient profiles and details." />
+                           </children>
+                        </VBox>
+                        
+                        <Label fx:id="lblPatientStatus" style="-fx-text-fill: #10B981; -fx-font-weight: bold;" visible="false" />
+                        
+                        <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+                           <children>
+                              <!-- Table View -->
+                              <TableView fx:id="tblPatients" onMouseClicked="#handlePatTableSelection" HBox.hgrow="ALWAYS">
+                                <columns>
+                                  <TableColumn fx:id="colPatId" prefWidth="60.0" text="Pat ID" />
+                                  <TableColumn fx:id="colPatName" prefWidth="180.0" text="Full Name" />
+                                  <TableColumn fx:id="colPatEmail" prefWidth="180.0" text="Email Address" />
+                                  <TableColumn fx:id="colPatPhone" prefWidth="120.0" text="Phone" />
+                                  <TableColumn fx:id="colPatDob" prefWidth="120.0" text="D.O.B" />
+                                  <TableColumn fx:id="colPatGender" prefWidth="90.0" text="Gender" />
+                                </columns>
+                              </TableView>
+                              
+                              <!-- Inputs Panel -->
+                              <VBox prefWidth="320.0" spacing="10.0" styleClass="card">
+                                 <children>
+                                    <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Manage Patient Profile" />
+                                    <TextField fx:id="txtPatName" promptText="Full Name *" />
+                                    <TextField fx:id="txtPatEmail" promptText="Email Address *" />
+                                    <TextField fx:id="txtPatPhone" promptText="Phone Number" />
+                                    <DatePicker fx:id="dpPatDob" prefWidth="280.0" promptText="Date of Birth" />
+                                    <ComboBox fx:id="cmbPatGender" prefWidth="280.0" promptText="Select Gender">
+                                       <items>
+                                          <FXCollections fx:factory="observableArrayList">
+                                             <String fx:value="Male" />
+                                             <String fx:value="Female" />
+                                             <String fx:value="Other" />
+                                          </FXCollections>
+                                       </items>
+                                    </ComboBox>
+                                    <TextField fx:id="txtPatUsername" promptText="Login Username *" />
+                                    <TextField fx:id="txtPatPassword" promptText="Login Password (if creating new) *" />
+                                    
+                                    <HBox spacing="10.0">
+                                       <children>
+                                          <Button mnemonicParsing="false" onAction="#handlePatCreate" prefWidth="90.0" text="Register" />
+                                          <Button mnemonicParsing="false" onAction="#handlePatUpdate" prefWidth="90.0" styleClass="button-secondary" text="Update" />
+                                          <Button mnemonicParsing="false" onAction="#handlePatDelete" prefWidth="90.0" styleClass="button-destructive" text="Delete" />
+                                       </children>
+                                       <VBox.margin>
+                                          <Insets top="10.0" />
+                                       </VBox.margin>
+                                    </HBox>
+                                    <Button mnemonicParsing="false" onAction="#clearPatFields" prefWidth="280.0" styleClass="button-secondary" text="Clear Fields" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  
+                  <!-- Appointment Overrides View -->
+                  <VBox fx:id="paneAppts" spacing="20.0" visible="false">
+                     <children>
+                        <VBox spacing="5.0">
+                           <children>
+                              <Label style="-fx-font-size: 26px; -fx-font-weight: bold;" text="Appointment Override Console" />
+                              <Label style="-fx-text-fill: -fx-text-muted; -fx-font-size: 14px;" text="Admin override to reschedule, cancel, or delete any booking clinic-wide." />
+                           </children>
+                        </VBox>
+                        
+                        <Label fx:id="lblApptStatus" style="-fx-text-fill: #10B981; -fx-font-weight: bold;" visible="false" />
+                        
+                        <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+                           <children>
+                              <!-- Table View -->
+                              <TableView fx:id="tblAppts" onMouseClicked="#handleApptTableSelection" HBox.hgrow="ALWAYS">
+                                <columns>
+                                  <TableColumn fx:id="colApptId" prefWidth="70.0" text="Appt ID" />
+                                  <TableColumn fx:id="colApptPatName" prefWidth="150.0" text="Patient" />
+                                  <TableColumn fx:id="colApptDocName" prefWidth="150.0" text="Doctor" />
+                                  <TableColumn fx:id="colApptDate" prefWidth="160.0" text="Scheduled Date" />
+                                  <TableColumn fx:id="colApptStatus" prefWidth="110.0" text="Status" />
+                                  <TableColumn fx:id="colApptReason" prefWidth="200.0" text="Reason" />
+                                </columns>
+                              </TableView>
+                              
+                              <!-- Override Action Card -->
+                              <VBox prefWidth="320.0" spacing="15.0" styleClass="card">
+                                 <children>
+                                    <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Override Action Console" />
+                                    <Label fx:id="lblSelectedApptInfo" style="-fx-text-fill: -fx-text-muted; -fx-font-size: 13px;" text="Select an appointment from the table to perform an override." wrapText="true" />
+                                    
+                                    <VBox spacing="6.0">
+                                       <children>
+                                          <Label style="-fx-font-weight: bold; -fx-font-size: 12px;" text="Override Date" />
+                                          <DatePicker fx:id="dpOverrideDate" prefWidth="280.0" />
+                                       </children>
+                                    </VBox>
+                                    <VBox spacing="6.0">
+                                       <children>
+                                          <Label style="-fx-font-weight: bold; -fx-font-size: 12px;" text="Override Time (HH:MM)" />
+                                          <TextField fx:id="txtOverrideTime" promptText="e.g. 10:00" />
+                                       </children>
+                                    </VBox>
+                                    <VBox spacing="6.0">
+                                       <children>
+                                          <Label style="-fx-font-weight: bold; -fx-font-size: 12px;" text="Status Override" />
+                                          <ComboBox fx:id="cmbOverrideStatus" prefWidth="280.0" promptText="Choose Status">
+                                             <items>
+                                                <FXCollections fx:factory="observableArrayList">
+                                                   <String fx:value="SCHEDULED" />
+                                                   <String fx:value="RESCHEDULED" />
+                                                   <String fx:value="COMPLETED" />
+                                                   <String fx:value="CANCELLED" />
+                                                </FXCollections>
+                                             </items>
+                                          </ComboBox>
+                                       </children>
+                                    </VBox>
+                                    
+                                    <Button mnemonicParsing="false" onAction="#handleOverrideSubmit" prefWidth="280.0" text="Apply Status &amp; Date" />
+                                    <Button mnemonicParsing="false" onAction="#handleOverrideDelete" prefWidth="280.0" styleClass="button-destructive" text="Hard Delete Booking" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </children>
+            </StackPane>
+         </children>
+      </HBox>
+   </children>
+</AnchorPane>
